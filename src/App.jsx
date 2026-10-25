@@ -43,11 +43,7 @@ function App() {
         relation: "Mother",
         phone: "+880 1835377641",
       },
-      {
-        name: "Risha",
-        relation: "Sister",
-        phone: "+880 1875937308",
-      },
+
       {
         name: "Nazmun Nahar (Benu)",
         relation: "Aunty",
