@@ -9,6 +9,7 @@ function App() {
     const hour = new Date().getHours();
     return hour >= 19 || hour < 7;
   });
+  const [isSocialOpen, setIsSocialOpen] = useState(false);
 
   useEffect(() => {
     const updateThemeByTime = () => {
@@ -31,6 +32,23 @@ function App() {
     name: "Rabiul Islam Bipul",
     bloodGroup: "A+",
     phone: "+880 1607431819",
+    socialLinks: [
+      {
+        name: "Facebook",
+        url: "https://www.facebook.com/rabiulbipul",
+        icon: "facebook",
+      },
+      {
+        name: "Instagram",
+        url: "https://www.instagram.com/ur_bips_/",
+        icon: "instagram",
+      },
+      {
+        name: "YouTube",
+        url: "https://www.youtube.com/@ridewithbips",
+        icon: "youtube",
+      },
+    ],
 
     emergencyContacts: [
       {
@@ -68,6 +86,11 @@ function App() {
       contactMe: "Contact Me",
       callFirst: "Try calling me first",
       callMe: "Call Me",
+      nonEmergency: "Non-Emergency Information",
+      socialLinks: "My Social Links",
+      socialMedia: "Social Media",
+      openSocialMedia: "Open social media links",
+      closeSocialMedia: "Close social media links",
       emergencyContacts: "Emergency Contacts",
       contactFamily: "Please contact my family",
       relations: {
@@ -94,6 +117,11 @@ function App() {
       contactMe: "আমার সঙ্গে যোগাযোগ করুন",
       callFirst: "প্রথমে আমাকে ফোন করার চেষ্টা করুন",
       callMe: "আমাকে ফোন করুন",
+      nonEmergency: "জরুরি নয় এমন তথ্য",
+      socialLinks: "আমার সামাজিক লিংক",
+      socialMedia: "সোশ্যাল মিডিয়া",
+      openSocialMedia: "সোশ্যাল মিডিয়া লিংক খুলুন",
+      closeSocialMedia: "সোশ্যাল মিডিয়া লিংক বন্ধ করুন",
       emergencyContacts: "জরুরি যোগাযোগ",
       contactFamily: "দয়া করে আমার পরিবারের সঙ্গে যোগাযোগ করুন",
       relations: {
@@ -251,6 +279,62 @@ function App() {
           <span>{text.footer}</span>
         </footer>
       </main>
+
+      <nav
+        className={`floating-socials ${isSocialOpen ? "is-open" : ""}`}
+        aria-label={text.socialLinks}
+      >
+        <div className="floating-social-list">
+          {person.socialLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.url}
+              className={`floating-social social-${link.icon}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.name}
+              tabIndex={isSocialOpen ? 0 : -1}
+            >
+              {link.icon === "facebook" && (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3-.1-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3h2.3v8h3.9z" />
+                </svg>
+              )}
+              {link.icon === "instagram" && (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 4a4 4 0 110 8 4 4 0 010-8zm0 2a2 2 0 100 4 2 2 0 000-4zm5-3.2a1 1 0 110 2 1 1 0 010-2z" />
+                </svg>
+              )}
+              {link.icon === "youtube" && (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
+              )}
+            </a>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="social-toggle"
+          onClick={() => setIsSocialOpen((isOpen) => !isOpen)}
+          aria-expanded={isSocialOpen}
+          aria-label={isSocialOpen ? text.closeSocialMedia : text.openSocialMedia}
+        >
+          <span className="social-toggle-icon" aria-hidden="true">
+            {isSocialOpen ? (
+              "×"
+            ) : (
+              <svg viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4" />
+              </svg>
+            )}
+          </span>
+        </button>
+      </nav>
     </div>
   );
 }
