@@ -85,6 +85,10 @@ a {
   color: inherit;
 }
 
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* =========================
    PAGE
 ========================= */
@@ -596,7 +600,6 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  -webkit-tap-highlight-color: transparent;
   width: 52px;
   height: 52px;
   padding: 0;
